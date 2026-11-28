@@ -1,7 +1,7 @@
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
-from django.conf import settings
 
 
 class Habit(models.Model):
@@ -45,7 +45,7 @@ class Habit(models.Model):
         verbose_name="Периодичность (в днях)",
     )
     reward = models.CharField(
-        max_length=255, blank=True, null=True, verbose_name="Вознаграждение"
+        max_length=255, blank=True, default="", verbose_name="Вознаграждение"
     )
     duration = models.PositiveSmallIntegerField(
         validators=[MaxValueValidator(120)],
@@ -64,6 +64,11 @@ class Habit(models.Model):
         return f"{self.action} в {self.time} ({self.user.email})"
 
     # ---------- Валидаторы ----------
+    def save(self, *args, **kwargs):
+        # Вызываем clean() при каждом сохранении, включая через API
+        self.full_clean()
+        super().save(*args, **kwargs)
+
 
     def clean(self):
         """Комплексная валидация полей согласно заданию."""
@@ -102,9 +107,3 @@ class Habit(models.Model):
 
         if errors:
             raise ValidationError(errors)
-
-    def save(self, *args, **kwargs):
-        # Вызываем clean() при каждом сохранении, включая через API
-        self.full_clean()
-        super().save(*args, **kwargs)
-

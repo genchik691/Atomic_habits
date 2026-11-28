@@ -4,8 +4,9 @@ from datetime import datetime, timedelta
 from celery import shared_task
 from django.utils import timezone
 
-from .models import Habit
 from telegram_bot.services import send_telegram_message
+
+from .models import Habit
 
 logger = logging.getLogger(__name__)
 
