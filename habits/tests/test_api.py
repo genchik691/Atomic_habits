@@ -34,6 +34,18 @@ class TestHabitAPI:
         data.update(kwargs)
         return data
 
+    @pytest.mark.django_db
+    def test_public_habits_anonymous_access(self):
+        other = User.objects.create_user(email="pub@test.com", password="pass12345")
+        Habit.objects.create(
+            user=other, place="Public", time=time(8),
+            action="Public", duration=60, is_public=True,
+        )
+        client = APIClient()  # без force_authenticate — аноним
+        response = client.get("/api/habits/public/")
+        assert response.status_code == 200
+        assert response.data["count"] == 1
+
     def test_create_habit(self, client, user):
         response = client.post("/api/habits/", self._payload(), format="json")
         assert response.status_code == 201
@@ -91,3 +103,4 @@ class TestHabitAPI:
             format="json",
         )
         assert response.status_code == 400
+
