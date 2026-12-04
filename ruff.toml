@@ -1,0 +1,11 @@
+# ruff.toml
+line-length = 100
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "I", "UP", "B", "DJ"]
+ignore = ["RUF012"]   # Django: mutable class attrs — норма
+
+[lint.per-file-ignores]
+"*/migrations/*" = ["E501", "RUF012"]   # миграции — автогенерируемые
+"**/tests/**" = ["E501"]                # в тестах длинные строки допустимы
