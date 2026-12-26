@@ -67,8 +67,8 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/${{ github.repository }}:latest
-            ghcr.io/${{ github.repository }}:${{ github.sha }}
+            ghcr.io/genchik691/atomic_habits:latest
+            ghcr.io/genchik691/atomic_habits:${{ github.sha }}
 
   deploy:
     runs-on: ubuntu-latest
